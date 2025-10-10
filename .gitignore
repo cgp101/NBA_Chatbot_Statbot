@@ -1,5 +1,7 @@
 .env
 *.key
 *.pem
+.cfg
+*.chatbot/
 credentials.json
 config/secrets.yaml
