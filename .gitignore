@@ -1,1 +1,5 @@
 .env
+*.key
+*.pem
+credentials.json
+config/secrets.yaml
