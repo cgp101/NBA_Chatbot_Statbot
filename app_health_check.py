@@ -91,7 +91,6 @@ def run_health_check():
     """Run all health checks"""
     print("="*50)
     print("NBA Chatbot Health Check")
-    print("="*50 + "\n")
     
     results = {
         "Environment Variables": check_env_vars(),
@@ -99,8 +98,6 @@ def run_health_check():
         "Qdrant Vector DB": check_qdrant(),
         "Azure Storage": check_storage()
     }
-    
-    print("\n" + "="*50)
     passed = sum(results.values())
     total = len(results)
     
