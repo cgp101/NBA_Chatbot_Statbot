@@ -112,7 +112,7 @@ if __name__ == "__main__":
     ]
     
     print("="*60)
-    print("BATCH UPLOAD - 8 Files (2017-2024)")
+    print("BATCH UPLOAD - 8 Files (2017-2025)")
     print("="*60)
     
     total_all = 0
@@ -131,7 +131,6 @@ if __name__ == "__main__":
     
     print("\n" + "="*60)
     print("SUMMARY")
-    print("="*60)
     print(f"Total documents uploaded: {total_all}")
     print(f"Files completed: {len(successful_files)}/{len(files)}")
     print("\nSuccessful files:")
