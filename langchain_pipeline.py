@@ -27,7 +27,7 @@ def detect_needs_web_search(question):
     question_lower = question.lower()
     
     current_season = ['2025-26', '2025', 'this season', 'current', 'now', 'today', 'recently', 'latest']
-    playoff_keywords = ['playoff', 'championship', 'finals', 'champion', 'title', 'postseason', 'nba finals']
+    playoff_keywords = ['playoff', 'championship', 'finals', 'champion', 'title', 'postseason', 'nba finals','preseaon']
     
     needs_web = any(keyword in question_lower for keyword in current_season + playoff_keywords)
     
