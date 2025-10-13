@@ -9,6 +9,26 @@ This project connects with a Storage Account in Microsoft Azure. This connection
 
 ### Application Architecture  
 
+<img width="7696" height="826" alt="Untitled diagram-2025-10-13-220306" src="https://github.com/user-attachments/assets/6c90eb9b-e8fb-4370-85e3-798710335113" />
 
+### Features
 
+- 📊 15 seasons of NBA data (2010-2025)
+- 🔍 Semantic search across 54K+ statistical records
+- 🌐 Live web search for the current 2025-26 season
+- 🧠 Chain of Thought reasoning
+- 💬 Conversational StatBot persona
+- 📝 Source citations for all answers
 
+## Data Coverage
+
+**Historical Database (Qdrant):**
+- Time period: 2010-2025 (15 seasons)
+- 13 CSV datasets from Kaggle
+- 54,509 documents
+- Regular season stats only
+
+**Current Data (Tavily Web Search):**
+- 2025-26 season (live)
+- Playoff statistics
+- Championships and awards
