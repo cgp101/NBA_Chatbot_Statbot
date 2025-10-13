@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 from openai import AzureOpenAI
 from qdrant_client import QdrantClient
+from langchain_tavily import TavilySearch
 
 load_dotenv()
 
@@ -41,8 +42,10 @@ def check_qdrant():
             api_key=os.getenv("QDRANT_API_KEY")
         )
         
-        collections = client.get_collections()
-        print(f"[PASS] Qdrant: Connected ({len(collections.collections)} collections)")
+        collection_info = client.get_collection("nba_stats")
+        doc_count = collection_info.points_count
+        
+        print(f"[PASS] Qdrant: Connected ({doc_count} documents)")
         return True
     except Exception as e:
         print(f"[FAIL] Qdrant: {e}")
@@ -66,6 +69,20 @@ def check_storage():
         print(f"[FAIL] Azure Storage: {e}")
         return False
 
+def check_tavily():
+    """Test Tavily Search API connection"""
+    try:
+        tavily_search = TavilySearch(api_key=os.getenv("TAVILY_API_KEY"))
+        
+        # Simple test search
+        results = tavily_search.invoke("NBA test query")
+        
+        print("[PASS] Tavily Search: Connected")
+        return True
+    except Exception as e:
+        print(f"[FAIL] Tavily Search: {e}")
+        return False
+
 def check_env_vars():
     """Check all required environment variables"""
     required = [
@@ -75,7 +92,8 @@ def check_env_vars():
         "CHAT_DEPLOYMENT_NAME",
         "AZURE_STORAGE_CONNECTION_STRING",
         "QDRANT_URL",
-        "QDRANT_API_KEY"
+        "QDRANT_API_KEY",
+        "TAVILY_API_KEY"
     ]
     
     missing = [var for var in required if not os.getenv(var)]
@@ -91,13 +109,17 @@ def run_health_check():
     """Run all health checks"""
     print("="*50)
     print("NBA Chatbot Health Check")
+    print("="*50 + "\n")
     
     results = {
         "Environment Variables": check_env_vars(),
         "Azure OpenAI": check_openai(),
         "Qdrant Vector DB": check_qdrant(),
-        "Azure Storage": check_storage()
+        "Azure Storage": check_storage(),
+        "Tavily Search API": check_tavily()
     }
+    
+    print("\n" + "="*50)
     passed = sum(results.values())
     total = len(results)
     

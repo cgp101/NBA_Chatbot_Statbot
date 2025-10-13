@@ -134,7 +134,7 @@ if __name__ == "__main__":
     ]
     
     print("\nUploading NBA Data to Qdrant")
-    print("Final 13 Files | 15 Seasons (2010-2024)\n")
+    print("Final 13 Files | 15 Seasons (2010-2025)\n")
     
     total_all = 0
     successful = 0

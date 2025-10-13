@@ -10,7 +10,7 @@ st.set_page_config(
     layout="centered"
 )
 st.title("🏀 NBA StatBot")
-st.caption("Your AI-powered NBA statistics assistant | 2010-2024 + Current Season")
+st.caption("Your AI-powered NBA statistics assistant | 2010-2025 + Current Season")
 
 # Sidebar info
 with st.sidebar:
