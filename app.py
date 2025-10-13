@@ -16,8 +16,8 @@ st.caption("Your AI-powered NBA statistics assistant | 2010-2025 + Current Seaso
 with st.sidebar:
     st.header("About")
     st.write("**Data Coverage:**")
-    st.write("- 📊 Historical: 2010-2024 (15 seasons)")
-    st.write("- 🌐 Current: 2024-25 season via web search")
+    st.write("- 📊 Historical: 2010-2025 (15 seasons)")
+    st.write("- 🌐 Current: 2025-26 season via web search")
     st.write("- 📁 13 NBA datasets, 54K+ documents")
     
     st.write("\n**Data Sources:**")
