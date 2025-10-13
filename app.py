@@ -53,7 +53,7 @@ for message in st.session_state.messages:
                 if message['metadata']['urls']:
                     st.caption("** Sources:**")
                     for i, url in enumerate(message['metadata']['urls'], 1):
-                        st.caption(f" [Source {i}]({url})")
+                        st.caption(f"[Source {i}]({url})")
 
 # Chat input
 if prompt := st.chat_input("Ask me anything about NBA stats or basketball..."):

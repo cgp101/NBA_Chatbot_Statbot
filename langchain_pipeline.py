@@ -142,7 +142,6 @@ def query_nba_chatbot(question, top_k=5, enable_web_search=True):
             "time": elapsed_time,
             "urls": []
         }
-    
     # Combine all contexts
     combined_context = "\n".join(context_parts)
     
