@@ -6,8 +6,8 @@ import pandas as pd
 import os
 import uuid
 from dotenv import load_dotenv
-from Data_Chunkers.chunker import create_text_for_embedding
-from Data_Chunkers.chunker_eos_teams import create_text_for_embedding as create_eos_text
+from data_chunkers.chunker import create_text_for_embedding
+from data_chunkers.chunker_eos_teams import create_text_for_embedding as create_eos_text
 from tqdm import tqdm
 import time
 
