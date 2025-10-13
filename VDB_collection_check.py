@@ -48,9 +48,9 @@ for source, count in sorted(source_file_counts.items()):
     print(f"  {source}: {count} documents")
 
 # Check specifically for Player Per Game
-if "Player Per Game.csv" in source_file_counts:
-    print(f"\n✓ Player Per Game.csv IS uploaded ({source_file_counts['Player Per Game.csv']} documents)")
+if "Draft Pick History.csv" in source_file_counts:
+    print(f"\n✓ Draft Pick History.csv IS uploaded ({source_file_counts['Draft Pick History.csv']} documents)")
 else:
-    print("\n✗ Player Per Game.csv NOT found")
+    print("\n✗ Draft Pick History.csv NOT found")
 
 print()
