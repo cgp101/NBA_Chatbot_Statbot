@@ -169,7 +169,7 @@ QDRANT_API_KEY=your_qdrant_api_key
 # LangChain Tavily
 TAVILY_API_KEY=your_tavily_api_key
 ```
-Important:** Never commit `.env` to Git. It's already in `.gitignore`.
+Important: Never commit `.env` to Git. It's already in `.gitignore`.
 ---
 
 ### Step 6: Verify Setup
