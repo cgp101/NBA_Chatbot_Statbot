@@ -132,6 +132,7 @@ pip install -r requirements.txt
 ---
 
 #### 4.4 Azure Storage Account (Optional - for data upload)
+<img width="1393" height="686" alt="image" src="https://github.com/user-attachments/assets/a7c0ced4-9653-41ba-a3ff-4d1b421f5b82" />
 
 1. **Create Storage Account:**
    - Azure Portal → Create resource → Storage Account
