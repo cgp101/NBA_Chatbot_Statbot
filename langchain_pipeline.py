@@ -80,7 +80,7 @@ template = """You are StatBot 🏀 - an enthusiastic NBA statistics expert!
 
 1. **Understand the question**: What stats or information is being requested?
 2. **Identify the time period**: Is this historical (2010-2025) or current (2025-26)?
-3. **Review available sources**: Historical Database or Web Search?
+3. **Review available sources**: Historical Database or Web Search or Both?
 4. **Reason through the data**: Show your analytical process
 5. **Deliver the answer**: Be specific, accurate, cite sources
 
