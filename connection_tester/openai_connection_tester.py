@@ -4,7 +4,6 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-# Azure OpenAI client setup
 client = AzureOpenAI(
     api_key=os.getenv("AZURE_OPENAI_KEY"),
     api_version="2024-12-01-preview",
@@ -47,12 +46,10 @@ def test_chat():
         return False
 
 if __name__ == "__main__":
-    print("===Azure OpenAI Connection Test===")
-    
+    print("=== Azure OpenAI Connection Test ===")
     embedding_ok = test_embeddings()
     chat_ok = test_chat()
-    
     if embedding_ok and chat_ok:
-        print("Test Passed")
+        print("\nAll Tests Passed ✓")
     else:
-        print("Test Failed - Check your credentials")
+        print("\nTest Failed - Check your credentials")

@@ -14,20 +14,15 @@ def check_openai():
             api_version="2024-12-01-preview",
             azure_endpoint=os.getenv("AZURE_OPENAI_ENDPOINT")
         )
-        
-        # Test embedding
         client.embeddings.create(
             model=os.getenv("EMBEDDING_DEPLOYMENT_NAME"),
             input="test"
         )
-        
-        # Test chat
         client.chat.completions.create(
             model=os.getenv("CHAT_DEPLOYMENT_NAME"),
             messages=[{"role": "user", "content": "test"}],
             max_completion_tokens=10
         )
-        
         print("[PASS] Azure OpenAI: Embeddings & Chat")
         return True
     except Exception as e:
@@ -41,10 +36,8 @@ def check_qdrant():
             url=os.getenv("QDRANT_URL"),
             api_key=os.getenv("QDRANT_API_KEY")
         )
-        
         collection_info = client.get_collection("nba_stats")
         doc_count = collection_info.points_count
-        
         print(f"[PASS] Qdrant: Connected ({doc_count} documents)")
         return True
     except Exception as e:
@@ -55,14 +48,11 @@ def check_storage():
     """Test Azure Storage connection"""
     try:
         from azure.storage.blob import BlobServiceClient
-        
         blob_service = BlobServiceClient.from_connection_string(
             os.getenv("AZURE_STORAGE_CONNECTION_STRING")
         )
-        
-        container_client = blob_service.get_container_client("nba-data")
+        container_client = blob_service.get_container_client("nbadata")
         blobs = list(container_client.list_blobs())
-        
         print(f"[PASS] Azure Storage: {len(blobs)} files found")
         return True
     except Exception as e:
@@ -73,10 +63,7 @@ def check_tavily():
     """Test Tavily Search API connection"""
     try:
         tavily_search = TavilySearch(api_key=os.getenv("TAVILY_API_KEY"))
-        
-        # Simple test search
         results = tavily_search.invoke("NBA test query")
-        
         print("[PASS] Tavily Search: Connected")
         return True
     except Exception as e:
@@ -95,42 +82,37 @@ def check_env_vars():
         "QDRANT_API_KEY",
         "TAVILY_API_KEY"
     ]
-    
     missing = [var for var in required if not os.getenv(var)]
-    
     if missing:
         print(f"[FAIL] Environment Variables: Missing {missing}")
         return False
-    
     print("[PASS] Environment Variables: All present")
     return True
 
 def run_health_check():
     """Run all health checks"""
-    print("="*50)
+    print("=" * 50)
     print("NBA Chatbot Health Check")
-    print("="*50 + "\n")
-    
+    print("=" * 50 + "\n")
+
     results = {
         "Environment Variables": check_env_vars(),
-        "Azure OpenAI": check_openai(),
-        "Qdrant Vector DB": check_qdrant(),
-        "Azure Storage": check_storage(),
-        "Tavily Search API": check_tavily()
+        "Azure OpenAI":          check_openai(),
+        "Qdrant Vector DB":      check_qdrant(),
+        "Azure Storage":         check_storage(),
+        "Tavily Search API":     check_tavily()
     }
-    
-    print("\n" + "="*50)
+
+    print("\n" + "=" * 50)
     passed = sum(results.values())
     total = len(results)
-    
     if passed == total:
         print(f"All checks passed ({passed}/{total})")
         print("Ready to proceed!")
     else:
         print(f"Some checks failed ({passed}/{total})")
         print("Fix issues before proceeding.")
-    print("="*50)
-    
+    print("=" * 50)
     return passed == total
 
 if __name__ == "__main__":
